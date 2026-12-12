@@ -1,6 +1,6 @@
-title: "Site Name"
-description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-lang: en
+title: "Turni coinquilini"
+description: "Turni settimanali di cucina, bagno e riposo."
+lang: it
 
 url: ""
 baseurl: ""
@@ -17,3 +17,5 @@ exclude:
   - .bundle
   - Dockerfile
   - docker-compose.yml
+  - coinquilini.md
+  - scripts

@@ -1,0 +1,12 @@
+{%- assign m = site.data.turni[page.mese] -%}
+<table>
+  <thead>
+    <tr><th>Domenica</th><th>Cucina</th><th>Bagno</th><th>Riposo</th></tr>
+  </thead>
+  <tbody>
+    {%- for t in m.turni %}
+    <tr><td>{{ t.data }}</td><td>{{ t.cucina | escape }}</td><td>{{ t.bagno | escape }}</td><td>{{ t.riposo | escape }}</td></tr>
+    {%- endfor %}
+  </tbody>
+</table>
+<p class="nota">Aggiornato il {{ site.data.turni.generato }}</p>

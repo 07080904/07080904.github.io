@@ -5,7 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "0 5 * * 4"  # ogni giovedi' alle 05:00 UTC (06:00 ora solare in Italia)
+    - cron: "0 5 1 * *"  # il 1 di ogni mese, cosi' il cambio mese e' subito corretto
 
 permissions:
   contents: read
@@ -25,6 +26,9 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
+
+      - name: Calcola i turni
+        run: python3 scripts/build_calendar.py
 
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1

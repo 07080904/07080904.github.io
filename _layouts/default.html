@@ -4,7 +4,7 @@
   <body>
     {%- include header.html -%}
     <main>
-      <h1>{{ page.title }}</h1>
+      <h1>{% if page.mese %}{{ site.data.turni[page.mese].titolo }}{% else %}{{ page.title }}{% endif %}</h1>
       {{ content }}
     </main>
     {%- include footer.html -%}
