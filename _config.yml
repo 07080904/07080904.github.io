@@ -18,4 +18,5 @@ exclude:
   - Dockerfile
   - docker-compose.yml
   - coinquilini.md
+  - fittizio.md
   - scripts

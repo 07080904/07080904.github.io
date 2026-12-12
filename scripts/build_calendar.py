@@ -49,7 +49,12 @@ def main():
 
     def turno(domenica):
         w = (domenica - ancora).days // 7  # settimane dal primo turno (anche negative)
-        return {r: nomi[(n - 1 - w) % 3 + 1] for r, n in base.items()}
+        out = {}
+        for r, n in base.items():
+            k = (n - 1 - w) % 3 + 1
+            out[r] = nomi[k]
+            out[r + "_n"] = k  # numero del coinquilino: serve per il colore
+        return out
 
     oggi = (date.fromisoformat(os.environ["OGGI"]) if os.environ.get("OGGI")
             else datetime.now(ZoneInfo("Europe/Rome")).date())
@@ -58,6 +63,7 @@ def main():
         domeniche = [d for d in calendar.Calendar().itermonthdates(anno, m)
                      if d.month == m and d.weekday() == 6]
         return {
+            "nome": MESI[m - 1],
             "titolo": f"{MESI[m - 1]} {anno}",
             "turni": [{"data": d.strftime("%d/%m"), **turno(d)} for d in domeniche],
         }
@@ -65,6 +71,8 @@ def main():
     a2, m2 = (oggi.year + 1, 1) if oggi.month == 12 else (oggi.year, oggi.month + 1)
     out = {
         "generato": oggi.strftime("%d/%m/%Y"),
+        "anno": oggi.year,
+        "nomi": [nomi[1], nomi[2], nomi[3]],
         "corrente": mese(oggi.year, oggi.month),
         "prossimo": mese(a2, m2),
     }

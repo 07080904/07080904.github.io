@@ -1,6 +1,7 @@
 services:
   site:
     build: .
+    command: sh -c "ruby scripts/fittizio.rb && bundle exec jekyll serve --host 0.0.0.0 --livereload --force_polling"
     ports:
       - "4000:4000"
       - "35729:35729"

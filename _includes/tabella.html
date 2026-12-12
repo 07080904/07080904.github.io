@@ -1,12 +1,40 @@
 {%- assign m = site.data.turni[page.mese] -%}
-<table>
-  <thead>
-    <tr><th>Domenica</th><th>Cucina</th><th>Bagno</th><th>Riposo</th></tr>
-  </thead>
-  <tbody>
-    {%- for t in m.turni %}
-    <tr><td>{{ t.data }}</td><td>{{ t.cucina | escape }}</td><td>{{ t.bagno | escape }}</td><td>{{ t.riposo | escape }}</td></tr>
-    {%- endfor %}
-  </tbody>
-</table>
-<p class="nota">Aggiornato il {{ site.data.turni.generato }}</p>
+<div class="cols">
+  <aside>
+    <p>Filtri</p>
+    <button type="button" class="annulla">annulla</button>
+    <ul>
+      {%- for nome in site.data.turni.nomi %}
+      <li><button type="button" data-n="{{ forloop.index }}" aria-pressed="false"><span class="dot d{{ forloop.index }}"></span>{{ nome | escape }}</button></li>
+      {%- endfor %}
+    </ul>
+  </aside>
+  <table>
+    <thead>
+      <tr><th>Domenica</th><th>Cucina</th><th>Bagno</th><th class="riposo">Riposo</th></tr>
+    </thead>
+    <tbody>
+      {%- for t in m.turni %}
+      <tr><td>{{ t.data }}</td><td><span class="p{{ t.cucina_n }}" data-n="{{ t.cucina_n }}">{{ t.cucina | escape }}</span></td><td><span class="p{{ t.bagno_n }}" data-n="{{ t.bagno_n }}">{{ t.bagno | escape }}</span></td><td class="riposo"><span class="p{{ t.riposo_n }}" data-n="{{ t.riposo_n }}">{{ t.riposo | escape }}</span></td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+<script>
+(function () {
+  var b = document.querySelectorAll("aside li button"), s = document.querySelectorAll("td span"), cur = "";
+  function apply() {
+    b.forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.n === cur); });
+    s.forEach(function (x) { x.classList.toggle("off", cur !== "" && x.dataset.n !== cur); });
+  }
+  b.forEach(function (x) {
+    x.onclick = function () {
+      cur = cur === x.dataset.n ? "" : x.dataset.n;
+      apply();
+    };
+  });
+  function reset() { cur = ""; apply(); }
+  document.querySelector(".annulla").onclick = reset;
+  apply();
+})();
+</script>

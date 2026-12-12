@@ -1,4 +1,4 @@
 <footer>
-  <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</p>
-  <button type="button" onclick="window.scrollTo(0,0)">Torna su</button>
+  <p>&copy; {% assign a = site.data.turni.anno | append: '' %}{% if a == '2026' %}2026{% else %}2026-{{ a }}{% endif %} Andrea Benini</p>
+  <span class="agg">Aggiornato il {{ site.data.turni.generato }}</span>
 </footer>
