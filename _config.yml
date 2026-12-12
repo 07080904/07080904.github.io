@@ -1,0 +1,19 @@
+title: "Site Name"
+description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+lang: en
+
+url: ""
+baseurl: ""
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - vendor
+  - .bundle
+  - Dockerfile
+  - docker-compose.yml

@@ -1,0 +1,1 @@
+<img src="{{ '/assets/img/' | append: include.src | relative_url }}" width="{{ include.w }}" height="{{ include.h }}" alt="{{ include.alt | escape }}"{% unless include.eager %} loading="lazy"{% endunless %} decoding="async">

@@ -1,0 +1,9 @@
+<header>
+  <p class="site-name"><a href="{{ '/' | relative_url }}" aria-label="Home">{% include img.html src="logo.png" w=24 h=24 alt="" eager=true %}</a>{{ site.title }}</p>
+  <nav>
+    {%- assign menu = site.pages | where_exp: "p", "p.nav_order != nil" | sort: "nav_order" -%}
+    {%- for p in menu %}
+    <a href="{{ p.url | relative_url }}" data-t="{{ p.title | escape }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a>
+    {%- endfor %}
+  </nav>
+</header>
