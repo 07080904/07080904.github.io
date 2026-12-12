@@ -85,16 +85,21 @@ aside p { margin: 0; padding-top: .5rem; font-size: 1rem; font-weight: bold; lin
 aside ul { margin: .75rem 0 0; padding: 0; list-style: none; }
 aside li { margin: 0 0 .5rem; }
 .dot { display: inline-block; width: .75rem; height: .75rem; margin-right: .5rem; border-radius: 50%; vertical-align: middle; }
-.d1 { background: #f59e0b; } /* coinquilino 1: ambra */
-.d2 { background: #ef4444; } /* coinquilino 2: rosso */
-.d3 { background: #22c55e; } /* coinquilino 3: verde */
+.d1 { background: #e8a93a; }
+.d2 { background: #e87878; }
+.d3 { background: #5cb877; }
 aside button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 aside button[aria-pressed="true"] { font-weight: bold; }
 aside .annulla { display: block; color: #767676; font-size: .8125rem; line-height: 1.2; }
 
 .agg { grid-column: 3; justify-self: end; margin-right: .75rem; color: #999; }
 @media (max-width: 60rem) {
-  aside { position: static; width: auto; margin: 1.5rem 0 0; padding: 1rem 0 0; border-left: 0; border-top: 1px solid #ccc; }
+  .cols { display: flex; flex-direction: column; }
+  aside { order: 1; position: static; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1.25rem; width: auto; margin: 2rem 0 0; padding: 1rem 0 0; border-left: 0; border-top: 1px solid #ccc; }
+  aside p { grid-column: 1; grid-row: 1; padding-top: 0; }
+  aside ul { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0; }
+  aside li { margin: 0; }
+  aside .annulla { grid-column: 1; grid-row: 2; justify-self: start; }
 }
 @media (max-width: 40rem) {
   footer { grid-template-columns: 1fr; }
