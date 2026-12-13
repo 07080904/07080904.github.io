@@ -14,4 +14,3 @@ docker compose up --build
 ```
 
 Apre http://localhost:4000 con i dati di `fittizio.md` (caricati da `scripts/fittizio.rb`). `fittizio.md` e `scripts/fittizio.rb` sono usati solo da `docker-compose.yml`: la build su GitHub non li legge e non li pubblica. Dopo aver modificato `fittizio.md` riavvia il container.
- 
