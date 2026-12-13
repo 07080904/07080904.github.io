@@ -5,10 +5,7 @@
     {%- include header.html -%}
     <main>
       {%- if page.mese -%}
-      {%- assign m = site.data.turni[page.mese] -%}
-      {%- assign num = m.turni.first.data | slice: 3, 2 -%}
-      {%- assign anno = m.titolo | split: ' ' | last -%}
-      <h1>{{ m.nome }} <span class="nw">{{ anno }}{% include icona-mese.html mese=num %}</span></h1>
+      <h1>{{ site.data.turni[page.mese].titolo }}</h1>
       {%- else -%}
       <h1>{{ page.title }}</h1>
       {%- endif %}

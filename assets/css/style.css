@@ -35,11 +35,9 @@ header {
 }
 
 nav { display: flex; flex-wrap: wrap; justify-content: center; }
-.brand { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem; font-size: 1.875rem; font-weight: bold; line-height: 1.2; }
+.brand { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem; font-size: 1.875rem; font-weight: bold; line-height: 1.2; color: #ffd9c0; }
 .brand span { font-family: Nunito, Arimo, sans-serif; font-weight: 700; } /* font solo per il titolo (Google Fonts carica solo le sue lettere) */
-.brand svg { width: 1em; height: 1em; flex: none; } /* icone titolo: ~30px, un filo piu' grandi di quella del mese (~26px) */
-.brand .b1 { color: #ffb8c9; } /* rosa pastello */
-.brand .b2 { color: #a9d4ff; } /* azzurro pastello */
+.brand svg { width: 1em; height: 1em; flex: none; }
 nav a { margin: 0 .75rem; text-align: center; text-decoration: none; }
 nav a::after { content: attr(data-t); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: bold; }
 nav a:hover { text-decoration: underline; }
@@ -63,13 +61,6 @@ footer {
 footer p { grid-column: 2; margin: 0; }
 
 h1 { line-height: 1.2; margin: 0 0 .75rem; }
-h1 .nw { white-space: nowrap; } /* anno + icona restano uniti, l'icona non va mai a capo da sola */
-.icona-mese { display: inline-block; width: .8em; height: .8em; margin-left: .35em; vertical-align: -.05em; stroke-width: 2; }
-/* colore dell'icona: uno a stagione (il titolo resta nero) */
-.m12, .m01, .m02 { color: #5a96e8; } /* inverno */
-.m03, .m04, .m05 { color: #4cb87a; } /* primavera */
-.m06, .m07, .m08 { color: #f5b52e; } /* estate */
-.m09, .m10, .m11 { color: #e27a4d; } /* autunno */
 
 a, a:visited { color: #0645ad; }
 header a, header a:visited { color: #fff; }
